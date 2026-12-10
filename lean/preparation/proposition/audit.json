@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The copy count N=1 and dimension d=2 are included. The output register has one qudit even at these smallest values.",
+      "clause": "domain-and-model",
+      "conclusion": "The statement concerns the seed-fidelity frontier for each such N and d. The quantified dimensions remain visible in the seed carrier and both score operators.",
+      "definitions": "The pure inputs are identical copies of one Haar-distributed state. Section II converts the single-output instrument with a classical guess into a covariant seed.",
+      "dependencies": "Section II, printed page 2, Eqs. (3)–(11), provides the operational reduction and the fidelity interpretation for the Lean matrix model.",
+      "hypotheses": "The dimension and copy-count restrictions follow the nontrivial qudit and copy domains. Covariance and the Choi representation supply the model used for the optimization.",
+      "nonvacuity": "The admissible dimensions include N=1 and d=2, and the normalized seeds and endpoint scores of Section II give feasible instances.",
+      "quantifiers": "Every natural copy count N at least one and dimension d at least two is quantified, followed by a real estimation score.",
+      "scope_and_credit": "Mišta and Fiurášek state the general conjecture in Eq. (2). The Lean target starts at their reduced matrix optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occupations and repeated symbols are retained. A sector consisting of a single repeated-symbol word has amplitude one at that word.",
+      "clause": "occupation-basis",
+      "conclusion": "Summing sectorVector times its conjugate transpose gives the symmetric projector. The occupation basis matches the matrix carrier via the stated finite equivalence.",
+      "definitions": "The weak-composition count gives D(M,d). Each word in a sector of m words has amplitude 1/sqrt(m), as specified by sectorVector.",
+      "dependencies": "Section II, printed pages 2–3, gives D(M,d) and Eqs. (13)–(14) give the normalized vectors and the orthogonal projector.",
+      "hypotheses": "Occupations have nonnegative integer components, including zero, and their sum is the word length. Distinct sectors have disjoint supports.",
+      "nonvacuity": "Every admitted occupation can be expanded into at least one word by listing each symbol according to its count, so normalization is well-defined.",
+      "quantifiers": "The input uses all occupancies totaling N, and the projector sums over all occupancies totaling N+1, with d possible symbols at each position.",
+      "scope_and_credit": "The basis reindexes the authors’ symmetric subspace in standard word coordinates. The occupation and projector definitions are part of the frozen model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N=1 the exchange swaps the sole input letter and leaves the last letter fixed in each word. For d=2 both output symbols remain.",
+      "clause": "output-fidelity-operator",
+      "conclusion": "The conjugate-transpose compression sends the partially transposed projector to H_{+,N}^{(d)} tensored with the output qudit, then scales it by the reciprocal dimension.",
+      "definitions": "The embedding uses an input sector vector and a delta at the last letter. The full entry map exchanges the two input prefixes and retains their respective output letters.",
+      "dependencies": "Section II, Eqs. (9), (12)–(14), supports the placement of the transpose before compression and the factor D(N+1,d).",
+      "hypotheses": "The standard real occupation coordinates realize the input partial transpose on the symmetric carrier. The normalization divisor is the dimension of the symmetric N+1 register space.",
+      "nonvacuity": "The source dimensions give a nonzero symmetric dimension, and the real sector columns tensored with the output basis give an isometric embedding.",
+      "quantifiers": "For each N and d, matrix entries range over pairs of words of length N+1 before compression to the occupation basis times one output index.",
+      "scope_and_credit": "Mišta and Fiurášek supply the partially transposed operator. The explicit embedding expresses their restricted operator in the frozen matrix coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction retains every output dimension, including d=2, and the fixed reference remains the ordinary basis index zero.",
+      "clause": "estimation-fidelity-operator",
+      "conclusion": "Lean reproduces multiplication by the reference projector, taking the output trace, and lifting back to the joint carrier by the output identity.",
+      "definitions": "The reference projector uses the output label zero with the input identity, and partialTraceRight sums the output diagonal at each pair of input occupations.",
+      "dependencies": "Section II, printed page 2, Eq. (10) gives the projected trace and the fiducial state is the standard reference vector in the setup of Eq. (3).",
+      "hypotheses": "The output basis contains the reference label because d is at least two. Eq. (10) places the reference projector on the right of R_F.",
+      "nonvacuity": "The input carrier has at least the occupation consisting of N reference symbols, and the reference output projection has rank one for every admitted dimension.",
+      "quantifiers": "The diagonal sum ranges over all output labels, producing an input operator that is then tensored with the identity on the whole output space.",
+      "scope_and_credit": "The estimation operator is the article’s Eq. (10) written in occupation coordinates. The output identity preserves the carrier of the seed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace condition uses D(N,d) even when N=1 or d=2. Positive semidefiniteness allows zero eigenvalues and consequently rank-one attainments.",
+      "clause": "feasible-seeds",
+      "conclusion": "All PSD matrices with that prescribed trace qualify for comparison at their estimation score, including matrices of any feasible rank.",
+      "definitions": "The matrix is indexed by an input occupation and one output index. Matrix.PosSemidef and the exact complex trace equality express the two seed constraints.",
+      "dependencies": "Section II, printed page 2, uses the Choi correspondence and the irreducible input twirl in Eqs. (6)–(7) and the paragraph following them.",
+      "hypotheses": "The seed is positive semidefinite and its trace is D(N,d), the dimension of the input symmetric space obtained from the twirled trace-preservation equation.",
+      "nonvacuity": "A projector onto any normalized occupation–output product vector multiplied by D(N,d) meets the feasibility normalization. Attainment supplies the fixed-score witnesses separately.",
+      "quantifiers": "The set comprehension ranges over scores witnessed by any complex matrix of the specified size. Its upper-bound obligation therefore addresses every feasible competitor.",
+      "scope_and_credit": "The paper’s rank-one attaining ansatz in Section IV supplies examples inside the feasible set. The claim compares their scores with all feasible seeds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality fixing the estimation fidelity holds at both endpoints and in the interior, with the output score obtained from the same seed.",
+      "clause": "fidelity-scores",
+      "conclusion": "For Hermitian matrices the trace of the product is real by adjoint and cyclicity of trace, so the explicit real projection agrees with Eq. (11).",
+      "definitions": "Each score is the real part of the trace of the seed multiplied on the right by its operator, with R_G assigned to G and R_F to F.",
+      "dependencies": "Eq. (11) supplies the trace expressions. Eqs. (4)–(5) label output fidelity F and estimation fidelity G, and Eqs. (9)–(10) supply the operators.",
+      "hypotheses": "Positive semidefiniteness makes the seed Hermitian, and the source score operators are Hermitian by their integral descriptions in Section II.",
+      "nonvacuity": "The source displays attaining seeds in Eqs. (28)–(30), and the fixed Lean claim explicitly requires an element of the score slice.",
+      "quantifiers": "The same seed witnesses both scalar scores. G is fixed before the search over F and before any seed witnessing a feasible F is chosen.",
+      "scope_and_credit": "The fidelity definitions follow Mišta and Fiurášek. The Lean theorem concerns the resulting trace scores once the reduction from Haar averages is supplied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint pairs are (G,F)=(N/(N+d−1),1) and ((N+1)/(N+d),(N+1)/(N+d)). The inequalities retain equality at both ends.",
+      "clause": "closed-estimation-interval",
+      "conclusion": "The bounds specify the full segment of the source frontier in which the proposition asserts a greatest output fidelity, with estimation fixed by equality.",
+      "definitions": "The lower endpoint is the best estimation fidelity from N−1 copies when output fidelity is one. The upper endpoint is the best estimation fidelity from N copies.",
+      "dependencies": "Section II, printed page 2, states the two extreme pairs. The discussion following Eq. (30) on printed page 5 recovers both pairs.",
+      "hypotheses": "Both real denominators are positive under N≥1 and d≥2. The lower denominator is N+d−1, distinct from the denominator N+d inside the curve.",
+      "nonvacuity": "The interval width is (d−1)/((N+d−1)(N+d)), which is positive. The source seed family covers it as its squared amplitude varies continuously.",
+      "quantifiers": "For every admissible N and d, every real G in the quoted closed interval is considered, including the two endpoints.",
+      "scope_and_credit": "The endpoint interval is drawn from the source’s information–disturbance frontier and records the same Section IV conjecture as Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first radical vanishes at the high-G endpoint. At the lower endpoint the two radicals yield F=1, as noted on printed page 5.",
+      "clause": "squared-frontier-formula",
+      "conclusion": "The nonnegative sum is the right side of Eq. (2), so squaring its equality and restoring the offset gives exactly the frozen value.",
+      "definitions": "The offset is 1/(N+d). The sum of the two square roots is squared as a whole, with coefficients d−1 and N inside the respective radicals.",
+      "dependencies": "Eq. (2) on printed page 1 supplies the unsquared form. Section IV, Eq. (30) and the elimination below it, supplies the achievable curve.",
+      "hypotheses": "The upper bound on G makes the first radicand nonnegative, and the lower bound implies G≥N/(N+d) for the second radicand.",
+      "nonvacuity": "The terms are defined as real square roots throughout the interval, and Eqs. (28)–(30) provide the source’s feasible parametrization of the displayed values.",
+      "quantifiers": "The formula applies to the largest feasible F at each fixed G for every admissible N and d under the closed interval hypotheses.",
+      "scope_and_credit": "Mišta and Fiurášek propose the general frontier, prove the qubit case, and identify the single-copy case with Banaszek’s result cited as reference [7].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint choices and the cases N=1 and d=2 satisfy the same greatest-element proposition with real score equality.",
+      "clause": "upper-bound-and-attainment",
+      "conclusion": "Membership proves attainment and the upper bound proves that no feasible seed at that score exceeds the curve, which asserts a maximum.",
+      "definitions": "IsGreatest has both membership and upper-bound conditions. Membership unfolds to a complex PSD seed with the specified trace, G equality and F equality.",
+      "dependencies": "Printed page 1, Eq. (2), states optimality. Page 5 after Eq. (30) gives the attaining curve and explicitly leaves general optimality unproved in that version.",
+      "hypotheses": "The competitors obey precisely the Section II constraints. The only further restriction on a competing seed is equality of its estimation fidelity to the fixed G.",
+      "nonvacuity": "The membership requirement makes empty feasible slices fail the proposition. Section IV gives the candidates in Eq. (28) and evaluates their scores in Eq. (30).",
+      "quantifiers": "For each N, d and fixed G, all attainable output scores are bounded and at least one feasible seed achieves the stated value at the same G.",
+      "scope_and_credit": "The conjectural bound belongs to Mišta and Fiurášek. The fixed TrureTuring result is the later proof of both parts in the covariance-reduced seed model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "219b324da07685b78caf872347c198202eb6f10b8df12f12140d100dc44133b9",
+  "repository": "lean4human/L4H-20261210-090123-A2BE-MistaFiurasekQuditPartialEstimationTradeoff",
+  "reviewer_operation": "site-review-Zi7CvjLSjIIlIu6tpxCDZX8nmV0SMX1wBkpPHZRcUK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers every clause of the Eq. (2) optimality claim in the covariance-reduced model identified in Section II. The audited clauses account for the input and output registers, normalized occupation basis, both operators, the complete feasible seed conditions, both trace fidelities, the closed estimation range, and the value and two obligations of IsGreatest. Section IV, Eqs. (28)–(30), exhibits attainability, while its discussion below Eq. (30) and the conclusion in Section V identify general optimality as the same unresolved conjecture of the fixed paper.",
+  "source_digest": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2",
+  "target_id": "proposition"
+}
