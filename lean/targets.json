@@ -24,6 +24,30 @@
           "value": "最优边界精确刻画对 N 份相同未知纯态 qudit 作部分测量并输出一个 qudit 和经典估计时，信息获取与状态扰动之间的权衡。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes N=1, d=2, and both closed endpoints in G. The source gives output fidelity one at the low-G endpoint and equal output and estimation fidelities at the high-G endpoint.",
+        "correspondence": {
+          "conclusion": "The explicit squared value from Eq. (2) belongs to the feasible set of output scores at G and bounds each such score from above, exactly the two components of IsGreatest.",
+          "correspondence": "The symmetric input register is represented by its orthonormal occupation coordinates, and the output register by Fin d. The two radicals are nonnegative on the prescribed interval, so the squared maximum agrees with Eq. (2).",
+          "definitions": "The frozen word-sector vectors and occupation embedding implement Eqs. (13)–(14). The input partial transpose, normalization and compression give R_F by Eq. (12), and the projected output trace gives R_G by Eq. (10). Eq. (11) gives the two trace scores.",
+          "hypotheses": "For all N≥1 and d≥2, the admissible complex seed is PSD with trace D(N,d) and has estimation fidelity equal to a prescribed real G in the source's closed efficient interval.",
+          "reviewer": "site-review-Zi7CvjLSjIIlIu6tpxCDZX8nmV0SMX1wBkpPHZRcUK8",
+          "scope": "The proposition takes the published covariance and Choi reduction as its starting point. The mathematical scope is the full feasible seed set for identical pure inputs and a single output qudit. The source's qubit proof and Banaszek's cited single-copy result receive separate credit.",
+          "source_statement": "The Introduction on printed page 1 gives Eq. (2) as a conjecture. Section II supplies the reduced setting and the two endpoints, and Section IV, printed pages 4–5, constructs the candidate curve and leaves its general optimality open."
+        },
+        "dependencies": "The physical interpretation uses Section II's covariance reduction, Choi representation, and Schur normalization. The frozen definitions use Mathlib finite matrices and real square roots. The registered later proof is the fixed TrureTuring result.",
+        "domains": "Copy count and dimension are positive integers with d≥2. Occupations are natural-valued functions on Fin d. Matrices have complex entries, while the estimation and output scores are real.",
+        "evidence": {
+          "audit_sha256": "b8012b051d9b7fee0d39e3101a90baff9858c9e9402254f709e9b84b576615fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "219b324da07685b78caf872347c198202eb6f10b8df12f12140d100dc44133b9"
+        },
+        "nonvacuity": "The G interval has positive length when d≥2. Eqs. (28)–(30) give feasible witnesses across that interval, and the target's greatest-element membership requires existence for every fixed G.",
+        "preparer": "site-publication-a7560f10c6b0cdf12aad261cb06907913aab0d30",
+        "reviewer": "site-review-Zi7CvjLSjIIlIu6tpxCDZX8nmV0SMX1wBkpPHZRcUK8",
+        "source_sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2",
+        "target_digest": "2b9df10eee70a91bec4d5652b103c42f7b760835f733a4515e3ed2acfa5a58bd"
+      },
       "source": {
         "authors": [
           "Ladislav Mišta Jr.",
@@ -35,7 +59,7 @@
         "revision": "a7560f10c6b0cdf12aad261cb06907913aab0d30",
         "sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b9df10eee70a91bec4d5652b103c42f7b760835f733a4515e3ed2acfa5a58bd"
     }
   }
