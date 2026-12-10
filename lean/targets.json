@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090123-A2BE-MistaFiurasekQuditPartialEstimationTradeoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and $d\\ge 2$ be integers. Use the covariance-reduced positive-semidefinite seed model of Section II for partial estimation of $N$ identical uniformly distributed pure qudits, with one output qudit and a classical state estimate. Write $G$ for mean estimation fidelity and $F$ for mean output fidelity.\n\nProve the Mišta–Fiurášek conjecture (Eq. (2)): for every\n$$\\frac{N}{N+d-1}\\le G\\le\\frac{N+1}{N+d},$$\nthe maximum feasible output fidelity at that fixed $G$ is\n$$F_{\\max}(G)=\\frac{1}{N+d}+\\left(\\sqrt{(d-1)\\left(\\frac{N+1}{N+d}-G\\right)}+\\sqrt{N\\left(G-\\frac{N}{N+d}\\right)}\\right)^2.$$\nIn particular, every feasible seed with that estimation fidelity has $F\\le F_{\\max}(G)$, and some feasible seed attains equality.",
+          "title": "Mišta–Fiurášek conjecture on optimal qudit partial-estimation fidelity trade-offs",
+          "value": "The upper frontier gives the exact balance of information gain and disturbance when N identical unknown pure qudits are partially measured to produce a single output qudit and a classical estimate."
+        },
+        "zh": {
+          "statement": "设整数 $N\\ge 1$、$d\\ge 2$。采用原文第 II 节的协变约化半正定种子模型，对 $N$ 份相同、均匀分布的纯态 qudit（$d$ 维量子系统）进行部分估计，输出一个 qudit 和一个经典态估计。记平均估计保真度为 $G$，平均输出保真度为 $F$。\n\n证明 Mišta–Fiurášek 猜想（式 (2)）。对每个\n$$\\frac{N}{N+d-1}\\le G\\le\\frac{N+1}{N+d},$$\n固定该 $G$ 后可实现的最大输出保真度为\n$$F_{\\max}(G)=\\frac{1}{N+d}+\\left(\\sqrt{(d-1)\\left(\\frac{N+1}{N+d}-G\\right)}+\\sqrt{N\\left(G-\\frac{N}{N+d}\\right)}\\right)^2.$$\n即任意具有该估计保真度的可行种子均满足 $F\\le F_{\\max}(G)$，且存在可行种子使等号成立。",
+          "title": "Mišta–Fiurášek 关于多份 qudit 纯态部分估计最优保真度权衡的猜想",
+          "value": "最优边界精确刻画对 N 份相同未知纯态 qudit 作部分测量并输出一个 qudit 和经典估计时，信息获取与状态扰动之间的权衡。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ladislav Mišta Jr.",
+          "Jaromír Fiurášek"
+        ],
+        "locator": "Introduction, p. 1, Eq. (2), “Moreover, we also conjecture that the optimal fidelity trade-off for an ensemble of N identical pure states of a d-level system has the form”; Section II, pp. 2–3, Eqs. (6)–(14); Section IV, pp. 4–5, Eqs. (26)–(30).",
+        "path": "README.md",
+        "prior_credit": "Mišta and Fiurášek prove the qubit case d=2 in Section III and derive the attainable general-dimension curve using the proposed seed in Section IV, Eqs. (28)–(30). They identify N=1 with Banaszek’s result, ref. [7]. The fixed TrureTuring result proves attainment and the upper bound over every feasible PSD seed at every G in the stated interval, using the published covariance-reduced model.",
+        "revision": "a7560f10c6b0cdf12aad261cb06907913aab0d30",
+        "sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2"
+      },
+      "state": "preparing",
+      "target_digest": "2b9df10eee70a91bec4d5652b103c42f7b760835f733a4515e3ed2acfa5a58bd"
+    }
+  }
 }
