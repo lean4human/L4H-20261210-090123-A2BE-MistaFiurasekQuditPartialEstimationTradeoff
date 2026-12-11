@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and $d\\ge 2$ be integers. Use the covariance-reduced positive-semidefinite seed model of Section II for partial estimation of $N$ identical uniformly distributed pure qudits, with one output qudit and a classical state estimate.",
+      "id": "domain-and-model",
+      "lean_fragment": "∀ N d : ℕ, 1 ≤ N → 2 ≤ d → ∀ G₀ : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(M,d)=\\binom{M+d-1}{d-1}$ and let $H_{+,M}^{(d)}$ be the symmetric subspace of $(\\mathbb C^d)^{\\otimes M}$. Its orthonormal occupation basis is indexed by $n=(n_0,\\ldots,n_{d-1})\\in\\mathbb N^d$ with $\\sum_i n_i=M$. Each basis vector is the normalized sum of all words of occupation $n$. Let $\\Pi_{+,N+1}^{(d)}$ denote the sum of the projectors onto these basis vectors for $M=N+1$.",
+      "id": "occupation-basis",
+      "lean_fragment": "noncomputable def MistaFiurasek.symmetricProjector (N d : ℕ) :\n    Matrix (Fin (N + 1) → Fin d) (Fin (N + 1) → Fin d) ℂ :=\n  ∑ t : ({n : Fin d → ℕ // ∑ i, n i = (N+1)}),\n    Matrix.vecMulVec ((sectorVector _ ((Sym.equivNatSumOfFintype _ _).symm t).val))\n      (star ((sectorVector _ ((Sym.equivNatSumOfFintype _ _).symm t).val)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_F=\\frac{J^\\dagger(\\Pi_{+,N+1}^{(d)})^{T_{\\rm in}}J}{D(N+1,d)}",
+      "id": "output-fidelity-operator",
+      "lean_fragment": "(((((N+1) + d - 1).choose (d - 1)) : ℂ)⁻¹) •\n    ((occupationEmbedding N d)ᴴ *\n      (Matrix.of (fun (u v : Fin (N+1) → Fin d) => symmetricProjector N d\n        (Fin.snoc (fun i : Fin N => v i.castSucc) (u (Fin.last N)))\n        (Fin.snoc (fun i : Fin N => u i.castSucc) (v (Fin.last N))))) * occupationEmbedding N d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_G=\\operatorname{Tr}_{\\rm out}[R_F(I_{\\rm in}\\otimes |0\\rangle\\langle0|)]\\otimes I_{\\rm out}.",
+      "id": "estimation-fidelity-operator",
+      "lean_fragment": "noncomputable def MistaFiurasek.RG (N d : ℕ) :\n    Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ :=\n  Matrix.kronecker (partialTraceRight (RF N d * outputReferenceProjector N d))\n    (1 : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A feasible seed is any complex positive-semidefinite matrix $\\chi$ on $H_{+,N}^{(d)}\\otimes\\mathbb C^d$ with $\\operatorname{Tr}(\\chi)=D(N,d)$ (Schur normalization, p. 2).",
+      "id": "feasible-seeds",
+      "lean_fragment": "IsGreatest {F : ℝ | ∃ χ : Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ,\n      χ.PosSemidef ∧ χ.trace = (((N + d - 1).choose (d - 1)) : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its scores are $G=\\operatorname{Re}\\operatorname{Tr}(\\chi R_G)$ and $F=\\operatorname{Re}\\operatorname{Tr}(\\chi R_F)$ (Eq. (11)).",
+      "id": "fidelity-scores",
+      "lean_fragment": "(χ * RG N d).trace.re = G₀ ∧ F = (χ * RF N d).trace.re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{N}{N+d-1}\\le G\\le\\frac{N+1}{N+d},$$",
+      "id": "closed-estimation-interval",
+      "lean_fragment": "(N : ℝ) / ((N : ℝ) + d - 1) ≤ G₀ → G₀ ≤ ((N : ℝ) + 1) / ((N : ℝ) + d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_{\\max}(G)=\\frac{1}{N+d}+\\left(\\sqrt{(d-1)\\left(\\frac{N+1}{N+d}-G\\right)}+\\sqrt{N\\left(G-\\frac{N}{N+d}\\right)}\\right)^2.$$",
+      "id": "squared-frontier-formula",
+      "lean_fragment": "(1 / ((N : ℝ) + d) +\n        (Real.sqrt (((d : ℝ) - 1) * (((N : ℝ) + 1) / ((N : ℝ) + d) - G₀)) +\n          Real.sqrt ((N : ℝ) * (G₀ - (N : ℝ) / ((N : ℝ) + d)))) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, every feasible seed with that estimation fidelity has $F\\le F_{\\max}(G)$, and some feasible seed attains equality.",
+      "id": "upper-bound-and-attainment",
+      "lean_fragment": "IsGreatest {F : ℝ | ∃ χ : Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ,\n      χ.PosSemidef ∧ χ.trace = (((N + d - 1).choose (d - 1)) : ℂ) ∧\n        (χ * RG N d).trace.re = G₀ ∧ F = (χ * RF N d).trace.re}\n      (1 / ((N : ℝ) + d) +\n        (Real.sqrt (((d : ℝ) - 1) * (((N : ℝ) + 1) / ((N : ℝ) + d) - G₀)) +\n          Real.sqrt ((N : ℝ) * (G₀ - (N : ℝ) / ((N : ℝ) + d)))) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7560f10c6b0cdf12aad261cb06907913aab0d30",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target writes the occupation-space operators explicitly and asks for both a feasible seed attaining the proposed value and an upper bound for every seed at the same estimation fidelity.",
+      "credit": "Ladislav Mišta Jr. and Jaromír Fiurášek proposed Eq. (2) and exhibited its achievable curve in 2006. They proved the qubit case and identified the single-copy case with Konrad Banaszek's result. TrureTuring contributors later formalized the full reduced-model optimum.",
+      "motivation": "The frontier quantifies the best output fidelity compatible with a prescribed mean estimation fidelity when only one qudit is returned after measuring identical unknown pure copies.",
+      "statement": "Let $N\\ge 1$ and $d\\ge 2$ be integers. Use the covariance-reduced positive-semidefinite seed model of Section II for partial estimation of $N$ identical uniformly distributed pure qudits, with one output qudit and a classical state estimate. Write $G$ for mean estimation fidelity and $F$ for mean output fidelity.\n\nProve the Mišta–Fiurášek conjecture (Eq. (2)): for every\n$$\\frac{N}{N+d-1}\\le G\\le\\frac{N+1}{N+d},$$\nthe maximum feasible output fidelity at that fixed $G$ is\n$$F_{\\max}(G)=\\frac{1}{N+d}+\\left(\\sqrt{(d-1)\\left(\\frac{N+1}{N+d}-G\\right)}+\\sqrt{N\\left(G-\\frac{N}{N+d}\\right)}\\right)^2.$$\nIn particular, every feasible seed with that estimation fidelity has $F\\le F_{\\max}(G)$, and some feasible seed attains equality.",
+      "title": "Mišta–Fiurášek conjecture on optimal qudit partial-estimation fidelity trade-offs"
+    },
+    "zh": {
+      "contribution": "Lean 用占据数坐标明确给出两个保真度算符，并要求对区间内每个固定估计保真度同时给出达到曲线的种子，以及所有可行种子的输出保真度上界。",
+      "credit": "Ladislav Mišta Jr. 与 Jaromír Fiurášek 于 2006 年提出式 (2) 并给出达到该曲线的种子。他们证明了量子比特情形，并指出单份输入情形归于 Konrad Banaszek 的结果。TrureTuring 贡献者后来形式化证明了约化模型中的全范围最优性。",
+      "motivation": "对多份相同的未知纯态进行部分测量后，只保留一个量子输出。固定平均估计保真度时，最优曲线给出允许达到的最高平均输出保真度。",
+      "statement": "设整数 $N\\ge 1$、$d\\ge 2$。采用原文第 II 节的协变约化半正定种子模型，对 $N$ 份相同、均匀分布的纯态 qudit（$d$ 维量子系统）进行部分估计，输出一个 qudit 和一个经典态估计。记平均估计保真度为 $G$，平均输出保真度为 $F$。\n\n证明 Mišta–Fiurášek 猜想（式 (2)）。对每个\n$$\\frac{N}{N+d-1}\\le G\\le\\frac{N+1}{N+d},$$\n固定该 $G$ 后可实现的最大输出保真度为\n$$F_{\\max}(G)=\\frac{1}{N+d}+\\left(\\sqrt{(d-1)\\left(\\frac{N+1}{N+d}-G\\right)}+\\sqrt{N\\left(G-\\frac{N}{N+d}\\right)}\\right)^2.$$\n即任意具有该估计保真度的可行种子均满足 $F\\le F_{\\max}(G)$，且存在可行种子使等号成立。",
+      "title": "Mišta–Fiurášek 关于多份 qudit 纯态部分估计最优保真度权衡的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090123-A2BE-MistaFiurasekQuditPartialEstimationTradeoff",
+  "review_scope": {
+    "boundary_cases": "The statement includes N=1, d=2, and both closed endpoints in G. The source gives output fidelity one at the low-G endpoint and equal output and estimation fidelities at the high-G endpoint.",
+    "correspondence": {
+      "conclusion": "The explicit squared value from Eq. (2) belongs to the feasible set of output scores at G and bounds each such score from above, exactly the two components of IsGreatest.",
+      "correspondence": "The symmetric input register is represented by its orthonormal occupation coordinates, and the output register by Fin d. The two radicals are nonnegative on the prescribed interval, so the squared maximum agrees with Eq. (2).",
+      "definitions": "The frozen word-sector vectors and occupation embedding implement Eqs. (13)–(14). The input partial transpose, normalization and compression give R_F by Eq. (12), and the projected output trace gives R_G by Eq. (10). Eq. (11) gives the two trace scores.",
+      "hypotheses": "For all N≥1 and d≥2, the admissible complex seed is PSD with trace D(N,d) and has estimation fidelity equal to a prescribed real G in the source's closed efficient interval.",
+      "reviewer": "site-review-Zi7CvjLSjIIlIu6tpxCDZX8nmV0SMX1wBkpPHZRcUK8",
+      "scope": "The proposition takes the published covariance and Choi reduction as its starting point. The mathematical scope is the full feasible seed set for identical pure inputs and a single output qudit. The source's qubit proof and Banaszek's cited single-copy result receive separate credit.",
+      "source_statement": "The Introduction on printed page 1 gives Eq. (2) as a conjecture. Section II supplies the reduced setting and the two endpoints, and Section IV, printed pages 4–5, constructs the candidate curve and leaves its general optimality open."
+    },
+    "dependencies": "The physical interpretation uses Section II's covariance reduction, Choi representation, and Schur normalization. The frozen definitions use Mathlib finite matrices and real square roots. The registered later proof is the fixed TrureTuring result.",
+    "domains": "Copy count and dimension are positive integers with d≥2. Occupations are natural-valued functions on Fin d. Matrices have complex entries, while the estimation and output scores are real.",
+    "nonvacuity": "The G interval has positive length when d≥2. Eqs. (28)–(30) give feasible witnesses across that interval, and the target's greatest-element membership requires existence for every fixed G.",
+    "preparer": "site-publication-a7560f10c6b0cdf12aad261cb06907913aab0d30",
+    "reviewer": "site-review-Zi7CvjLSjIIlIu6tpxCDZX8nmV0SMX1wBkpPHZRcUK8",
+    "source_sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2",
+    "target_digest": "2b9df10eee70a91bec4d5652b103c42f7b760835f733a4515e3ed2acfa5a58bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ladislav Mišta Jr.",
+      "Jaromír Fiurášek"
+    ],
+    "locator": "Introduction, p. 1, Eq. (2), “Moreover, we also conjecture that the optimal fidelity trade-off for an ensemble of N identical pure states of a d-level system has the form”; Section II, pp. 2–3, Eqs. (6)–(14); Section IV, pp. 4–5, Eqs. (26)–(30).",
+    "path": "README.md",
+    "prior_credit": "Mišta and Fiurášek prove the qubit case d=2 in Section III and derive the attainable general-dimension curve using the proposed seed in Section IV, Eqs. (28)–(30). They identify N=1 with Banaszek’s result, ref. [7]. The fixed TrureTuring result proves attainment and the upper bound over every feasible PSD seed at every G in the stated interval, using the published covariance-reduced model.",
+    "revision": "a7560f10c6b0cdf12aad261cb06907913aab0d30",
+    "sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2"
+  },
+  "source_digest": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2",
+  "sources": {
+    "README.md": {
+      "sha256": "1794984290ca461c40e5f17a7bc91ed6e8f7c413cb78bc11fdecf823a2c707e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix ComplexOrder\n\nabbrev MistaFiurasek.Word (α : Type*) (n : ℕ) := Fin n → α\n\ndef MistaFiurasek.occupation {α : Type*} {n : ℕ}\n    (w : MistaFiurasek.Word α n) : Multiset α := List.ofFn w\n\ndef MistaFiurasek.sectorWords {α : Type*} [Fintype α] [DecidableEq α]\n    (n : ℕ) (a : Multiset α) : Finset (MistaFiurasek.Word α n) :=\n  Finset.univ.filter (fun w => MistaFiurasek.occupation w = a)\n\ndef MistaFiurasek.multiplicity {α : Type*} [Fintype α] [DecidableEq α]\n    (n : ℕ) (a : Multiset α) : ℕ := (MistaFiurasek.sectorWords n a).card\n\nnoncomputable def MistaFiurasek.sectorVector {α : Type*} [Fintype α] [DecidableEq α]\n    (n : ℕ) (a : Multiset α) : MistaFiurasek.Word α n → ℂ :=\n  fun w => if w ∈ MistaFiurasek.sectorWords n a then\n    ((Real.sqrt (MistaFiurasek.multiplicity n a : ℝ) : ℂ)⁻¹) else 0\n\nnoncomputable local instance MistaFiurasek.decEq (α : Type*) : DecidableEq α :=\n  Classical.typeDecidableEq α\n\nnoncomputable local instance MistaFiurasek.occFintype (N d : ℕ) :\n    Fintype ({n : Fin d → ℕ // ∑ i, n i = N}) :=\n  Fintype.ofEquiv (Sym (Fin d) N) (Sym.equivNatSumOfFintype (Fin d) N)\n\nopen MistaFiurasek\n\n/-- The projector onto the symmetric word subspace of N+1 qudits, Eq. (14). -/\nnoncomputable def MistaFiurasek.symmetricProjector (N d : ℕ) :\n    Matrix (Fin (N + 1) → Fin d) (Fin (N + 1) → Fin d) ℂ :=\n  ∑ t : ({n : Fin d → ℕ // ∑ i, n i = (N+1)}),\n    Matrix.vecMulVec ((sectorVector _ ((Sym.equivNatSumOfFintype _ _).symm t).val))\n      (star ((sectorVector _ ((Sym.equivNatSumOfFintype _ _).symm t).val)))\n\n/-- Embed an input occupation vector tensored with one output basis vector. -/\nnoncomputable def MistaFiurasek.occupationEmbedding (N d : ℕ) :\n    Matrix (Fin (N + 1) → Fin d) ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ :=\n  fun w x => (sectorVector _ ((Sym.equivNatSumOfFintype _ _).symm x.1).val) (fun i : Fin N => w i.castSucc) *\n    if w (Fin.last N) = x.2 then 1 else 0\n\n/-- Eq. (12): normalize the partially transposed projector and compress. -/\nnoncomputable def MistaFiurasek.RF (N d : ℕ) :\n    Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ :=\n  (((((N+1) + d - 1).choose (d - 1)) : ℂ)⁻¹) •\n    ((occupationEmbedding N d)ᴴ *\n      (Matrix.of (fun (u v : Fin (N+1) → Fin d) => symmetricProjector N d\n        (Fin.snoc (fun i : Fin N => v i.castSucc) (u (Fin.last N)))\n        (Fin.snoc (fun i : Fin N => u i.castSucc) (v (Fin.last N))))) * occupationEmbedding N d)\n\nnoncomputable def MistaFiurasek.outputReferenceProjector (N d : ℕ) :\n    Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ :=\n  Matrix.kronecker (1 : Matrix ({n : Fin d → ℕ // ∑ i, n i = N})\n    ({n : Fin d → ℕ // ∑ i, n i = N}) ℂ)\n    (Matrix.diagonal (fun i : Fin d => if i.val = 0 then (1 : ℂ) else 0))\n\nnoncomputable def MistaFiurasek.partialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\n/-- Eq. (10): project the output onto the reference state, trace it out, and tensor the identity. -/\nnoncomputable def MistaFiurasek.RG (N d : ℕ) :\n    Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ :=\n  Matrix.kronecker (partialTraceRight (RF N d * outputReferenceProjector N d))\n    (1 : Matrix (Fin d) (Fin d) ℂ)\n\n/-- The optimal curve of Eq. (2), giving both an upper bound and attainment. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N d : ℕ, 1 ≤ N → 2 ≤ d → ∀ G₀ : ℝ,\n    (N : ℝ) / ((N : ℝ) + d - 1) ≤ G₀ → G₀ ≤ ((N : ℝ) + 1) / ((N : ℝ) + d) →\n    IsGreatest {F : ℝ | ∃ χ : Matrix ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d)\n      ({n : Fin d → ℕ // ∑ i, n i = N} × Fin d) ℂ,\n      χ.PosSemidef ∧ χ.trace = (((N + d - 1).choose (d - 1)) : ℂ) ∧\n        (χ * RG N d).trace.re = G₀ ∧ F = (χ * RF N d).trace.re}\n      (1 / ((N : ℝ) + d) +\n        (Real.sqrt (((d : ℝ) - 1) * (((N : ℝ) + 1) / ((N : ℝ) + d) - G₀)) +\n          Real.sqrt ((N : ℝ) * (G₀ - (N : ℝ) / ((N : ℝ) + d)))) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "2b9df10eee70a91bec4d5652b103c42f7b760835f733a4515e3ed2acfa5a58bd"
+  },
+  "target_id": "proposition"
+}
